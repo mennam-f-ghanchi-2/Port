@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mennam Fatima – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f6;--surface:#fff;--ink:#12302e;--muted:#4d6663;--line:#cfdedb;--teal:#0f6b63;--amber:#e8a317;--amberink:#7a5200;--chip:#e3eeec;--soft:#d9ece8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a19;--surface:#122624;--ink:#e6f1ef;--muted:#9bb5b1;--line:#24403d;--teal:#5fd0c4;--amber:#f2b73a;--amberink:#f2b73a;--chip:#1a3532;--soft:#17332f}}
+:root[data-theme="dark"]{--bg:#0c1a19;--surface:#122624;--ink:#e6f1ef;--muted:#9bb5b1;--line:#24403d;--teal:#5fd0c4;--amber:#f2b73a;--amberink:#f2b73a;--chip:#1a3532;--soft:#17332f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;align-items:center;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;font-weight:500;white-space:nowrap}
+nav a:hover{background:var(--chip)}
+nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+nav .logo{font:800 18px "Bricolage Grotesque",sans-serif;margin-right:6px}
+nav .sp{flex:1}
+.icon{background:var(--chip);border:0;border-radius:99px;padding:6px 12px;color:var(--ink)}
+main{max-width:960px;margin:0 auto;padding:0 20px 50px}
+.page{display:none;padding-top:34px}
+.page.on{display:block}
+h1{font-size:clamp(40px,10vw,84px);font-weight:800;letter-spacing:-.03em}
+h1 span{color:var(--teal);display:block}
+h2{font-size:clamp(28px,5vw,40px);margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:62ch}
+.hero{display:grid;gap:24px;align-items:center;grid-template-columns:1.1fr .9fr}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.role{font-size:clamp(18px,3.5vw,24px);margin:16px 0 6px;min-height:1.6em;font-weight:500}
+.caret{display:inline-block;width:2px;height:1em;background:var(--amber);vertical-align:-2px;margin-left:2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.lead{max-width:56ch;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--ink)}
+.art{background:var(--soft);border-radius:22px;padding:10px;border:1px solid var(--line)}
+.art svg,.cover svg{display:block;width:100%;height:auto}
+.dash{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+.stats b{font:800 30px "Bricolage Grotesque",sans-serif;color:var(--teal);display:block}
+.stats small{color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:opacity .25s}
+.card.off{opacity:.25}
+.card.hide{display:none}
+.cb{padding:16px 18px 18px}
+.card h3{font-size:20px;margin-bottom:4px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.cover{background:var(--soft);border-bottom:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;background:var(--chip);padding:2px 10px;border-radius:99px}
+.more{display:none;margin-top:10px;color:var(--muted)}
+.card.open .more{display:block}
+.tog{background:none;border:0;color:var(--teal);padding:0;margin-top:10px;font-weight:600;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 14px;border-radius:99px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.sk[aria-pressed="true"]{background:var(--amber);color:#1b1300;border-color:var(--amber)}
+.feat{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-left:6px solid var(--amber)}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.feat .cover{border:0;display:flex;align-items:center}
+.gantt{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 10px;margin-bottom:26px}
+.axis{display:grid;grid-template-columns:repeat(6,1fr);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:8px}
+.gr{margin-bottom:10px}
+.gr small{display:block;font-size:13px;margin-bottom:2px}
+.trk{position:relative;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--chip) 0 1px,transparent 1px calc(100%/6))}
+.bar{position:absolute;top:0;height:100%;border-radius:7px;background:var(--teal);min-width:10px;transform-origin:left;animation:grow .9s ease both}
+.bar.a{background:var(--amber)}
+@keyframes grow{from{transform:scaleX(0)}}
+.tl{border-left:2px solid var(--line);margin-left:6px}
+.tl .card{margin:0 0 14px 18px;position:relative;overflow:visible}
+.tl .card::before{content:"";position:absolute;left:-27px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid var(--bg)}
+.tl ul{margin:8px 0 0;padding-left:18px}
+.badge{display:inline-block;font-size:13px;font-weight:600;color:var(--amberink);border:1px solid var(--amber);border-radius:6px;padding:0 8px;margin-top:8px}
+.use{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.ur{display:grid;grid-template-columns:110px 1fr 28px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.ub{height:12px;background:var(--chip);border-radius:6px;overflow:hidden}
+.ub i{display:block;height:100%;background:var(--amber);border-radius:6px;animation:grow .9s ease both;transform-origin:left}
+.res{margin-top:16px;color:var(--muted)}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.ok{color:var(--teal);font-weight:600;min-height:1.4em}
+.next{display:flex;justify-content:space-between;margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dash{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Pages" id="nav"></nav>
+<main>
+
+<section class="page" id="p-home" aria-labelledby="h-home">
+<div class="hero">
+<div>
+<h1 id="h-home" tabindex="-1">Mennam <span>Fatima</span></h1>
+<div class="role" aria-live="polite"><span id="typed"></span><span class="caret" aria-hidden="true"></span></div>
+<p class="lead">Fourth-year BS Computer Science student at Ziauddin University, Karachi. I work with health data, build web and mobile apps, and I am looking for an internship in data analysis, reporting and web development.</p>
+<div class="cta"><a class="btn" href="#projects">See my projects</a><a class="btn alt" href="#contact">Get in touch</a></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 320 260">
+<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0f6b63"/><stop offset="1" stop-color="#e8a317"/></linearGradient></defs>
+<g stroke="currentColor" stroke-opacity=".12" style="color:var(--ink)"><path d="M20 60H300M20 110H300M20 160H300M20 210H300"/></g>
+<path class="dash" d="M20 190C60 190 70 120 105 130S150 200 185 150 235 60 300 80" fill="none" stroke="url(#g1)" stroke-width="5" stroke-linecap="round"/>
+<g fill="var(--amber)"><circle cx="105" cy="130" r="7"/><circle cx="185" cy="150" r="7"/><circle cx="300" cy="80" r="7"/></g>
+<g fill="var(--teal)"><rect x="30" y="215" width="22" height="30" rx="4"/><rect x="62" y="200" width="22" height="45" rx="4"/><rect x="94" y="222" width="22" height="23" rx="4"/><rect x="126" y="188" width="22" height="57" rx="4"/></g>
+<text x="170" y="40" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="22" fill="var(--ink)">health data</text>
+<text x="170" y="58" font-size="13" fill="var(--muted)" font-family="Instrument Sans,sans-serif">R, ggplot2, Python</text>
+</svg>
+</div>
+</div>
+<div class="stats">
+<div><b data-n="2">0</b><small>papers published</small></div>
+<div><b data-n="2">0</b><small>Aga Khan University roles</small></div>
+<div><b data-n="5">0</b><small>programming languages</small></div>
+<div><b data-n="5">0</b><small>projects built</small></div>
+</div>
+<article class="card feat">
+<div class="cover" id="featcover"></div>
+<div class="cb"><p class="meta">Featured · Final year project</p><h3>VisualJaundice</h3><p style="margin:8px 0 0">Early detection of jaundice using AI. A user-friendly web application for medical use, built with my FYP team.</p><div class="cta"><a class="btn" href="#projects">All projects</a></div></div>
+</article>
+</section>
+
+<section class="page" id="p-projects" aria-labelledby="h-projects">
+<h2 id="h-projects" tabindex="-1">Projects</h2>
+<p class="sub">Five projects across health, web, mobile and C++.</p>
+<div class="chips" id="filters" role="group" aria-label="Filter projects"></div>
+<div class="grid" id="projgrid"></div>
+</section>
+
+<section class="page" id="p-experience" aria-labelledby="h-experience">
+<h2 id="h-experience" tabindex="-1">Experience</h2>
+<p class="sub">Work, volunteering and projects on one timeline, then the details.</p>
+<div class="gantt" id="gantt" role="img" aria-label="Timeline from 2021 to 2026 of roles, courses and projects"></div>
+<div class="tl" id="tl"></div>
+</section>
+
+<section class="page" id="p-research" aria-labelledby="h-research">
+<h2 id="h-research" tabindex="-1">Research</h2>
+<p class="sub">Two published papers, both in 2025.</p>
+<div class="grid" id="papers"></div>
+<h3 style="margin-top:30px;font-size:20px">Learning</h3>
+<p class="res">Data Structures (online, non-credit), University of California San Diego on Coursera, 2023.<br>R/RStudio Workshop on health data, 2025.</p>
+</section>
+
+<section class="page" id="p-skills" aria-labelledby="h-skills">
+<h2 id="h-skills" tabindex="-1">Skills</h2>
+<p class="sub">Tap a skill to see where I used it. The bars count how many projects, roles and papers use each skill.</p>
+<div class="chips" id="skillchips"></div>
+<div class="grid" id="skmatch"></div>
+<div class="use" id="usage"></div>
+<p class="res">Tools: Git/GitHub, R Markdown, Microsoft Excel. Interests: health data analytics, data science, cybersecurity. Languages spoken: English, with basic Spanish and Chinese.</p>
+</section>
+
+<section class="page" id="p-contact" aria-labelledby="h-contact">
+<h2 id="h-contact" tabindex="-1">Contact</h2>
+<p class="sub">Open to internships in data analysis, reporting and web development.</p>
+<div class="contact">
+<p style="margin:0">Based in Karachi, Pakistan. The quickest way to reach me is email.</p>
+<div class="row">
+<a class="btn" href="mailto:mennamghanchi@gmail.com">Send an email</a>
+<button class="btn alt" id="copy">Copy email address</button>
+<span class="ok" id="msg" role="status"></span>
+</div>
+</div>
+</section>
+
+<div class="next" id="next"></div>
+</main>
+<footer>Mennam Fatima · Ziauddin University</footer>
+
+<script>
+var C={
+jaundice:'<svg viewBox="0 0 240 130"><defs><radialGradient id="ir"><stop offset="0" stop-color="#f6c94a"/><stop offset="1" stop-color="#c98a00"/></radialGradient></defs><path d="M20 65Q120 -10 220 65Q120 140 20 65Z" fill="var(--surface)" stroke="var(--teal)" stroke-width="3"/><circle cx="120" cy="65" r="30" fill="url(#ir)"/><circle cx="120" cy="65" r="12" fill="#12302e"/><circle cx="111" cy="56" r="4" fill="#fff"/><path d="M30 108H210" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 6"/><text x="120" y="124" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Instrument Sans,sans-serif">scanning…</text></svg>',
+notes:'<svg viewBox="0 0 240 130"><rect x="62" y="22" width="110" height="90" rx="10" fill="var(--teal)" opacity=".35" transform="rotate(-8 117 67)"/><rect x="72" y="16" width="110" height="94" rx="10" fill="var(--surface)" stroke="var(--teal)" stroke-width="2.5"/><rect x="84" y="30" width="48" height="8" rx="4" fill="var(--amber)"/><path d="M84 52H168M84 66H160M84 80H148" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/><rect x="146" y="88" width="28" height="28" rx="14" fill="var(--amber)"/><path d="M160 94V110M152 102H168" stroke="#1b1300" stroke-width="3" stroke-linecap="round"/></svg>',
+floral:'<svg viewBox="0 0 240 130"><g transform="translate(120 65)"><g fill="var(--amber)" opacity=".85"><ellipse rx="12" ry="30" cy="-30"/><ellipse rx="12" ry="30" cy="-30" transform="rotate(60)"/><ellipse rx="12" ry="30" cy="-30" transform="rotate(120)"/><ellipse rx="12" ry="30" cy="-30" transform="rotate(180)"/><ellipse rx="12" ry="30" cy="-30" transform="rotate(240)"/><ellipse rx="12" ry="30" cy="-30" transform="rotate(300)"/></g><circle r="11" fill="var(--teal)"/></g></svg>',
+cricket:'<svg viewBox="0 0 240 130"><rect x="30" y="22" width="180" height="62" rx="10" fill="#12302e"/><text x="120" y="64" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="34" fill="#f2b73a">142/3</text><text x="120" y="38" text-anchor="middle" font-size="11" fill="#9bb5b1" font-family="Instrument Sans,sans-serif">overs 18.2</text><circle cx="60" cy="108" r="11" fill="var(--teal)"/><path d="M52 104Q60 108 68 112" stroke="#fff" fill="none" stroke-width="1.5"/><g stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="M180 92V120M190 92V120M200 92V120"/></g></svg>',
+type:'<svg viewBox="0 0 240 130"><rect x="24" y="20" width="192" height="90" rx="10" fill="#12302e"/><circle cx="40" cy="34" r="4" fill="#e8a317"/><circle cx="54" cy="34" r="4" fill="#5fd0c4"/><text x="40" y="70" font-family="monospace" font-size="17" fill="#e6f1ef">Hello, world</text><rect x="148" y="55" width="10" height="19" fill="#e8a317"/><text x="40" y="96" font-family="monospace" font-size="12" fill="#9bb5b1">&gt; typing…</text></svg>'};
+var P=[
+{t:"VisualJaundice",m:"2025 – present · Final year project",cat:"Health",sk:["Python","Web"],c:"jaundice",d:"Early detection of jaundice using AI. A user-friendly web application for medical use.",x:"Built with my FYP team. The goal is to help spot jaundice early so families and clinicians can act sooner."},
+{t:"Mobile Note Application",m:"2025 · Flutter",cat:"Mobile",sk:["Flutter"],c:"notes",d:"A note-taking app with a clean layout and image-focused design.",x:"Improved responsiveness and visual consistency across different screen sizes."},
+{t:"Floral Website Prototype",m:"2022 – 2023 · HTML, CSS, JavaScript",cat:"Web",sk:["HTML","CSS","JavaScript","Web"],c:"floral",d:"A front-end prototype with a clean layout and image-focused design.",x:"Improved page responsiveness and visual consistency on different screens."},
+{t:"Cricket Scoreboard",m:"2022 – 2023 · C++",cat:"C++",sk:["C++"],c:"cricket",d:"A lightweight score tracking program.",x:"Includes input validation and basic rules handling."},
+{t:"Typewriter Effect Program",m:"2022 – 2023 · C++",cat:"C++",sk:["C++"],c:"type",d:"Timed text output that simulates a typewriter in the console.",x:"Makes console-based interaction feel more alive."}
+];
+var E=[
+{t:"Data Science Intern (R / RStudio, Health Data)",m:"Aga Khan University, Pathology & Laboratory Medicine · Jun – Jul 2025",sk:["R","Health Data","Excel"],l:["Cleaned and transformed health-related datasets with tidyverse (dplyr, tidyr).","Built exploratory visuals and summary tables with ggplot2.","Wrote reproducible scripts and short reports in R Markdown with clear documentation."]},
+{t:"Research Volunteer, Analytical & Translational Research Cell",m:"Aga Khan University Hospital · Jun – Jul 2024",sk:["Health Data","Excel"],l:["Supported daily research work: data organization and documentation.","Helped with literature screening and basic data handling for departmental projects."]},
+{t:"Volunteer, Virtual Space Week",m:"Habib College · 2021 – 2022",sk:[],l:["Supported event execution and made presentation materials for conferences and sessions."]}
+];
+var R=[
+{t:"Integrating Neural Quantum States and Distributed Networks",d:"A Schrödinger-inspired analysis of QKD and DARPA network data.",b:"Published in Progress Journal, 2025",sk:["Python"],i:"M10 40Q25 5 40 25T70 15"},
+{t:"Hybrid Framework for Detecting and Preventing SQL Injection Attacks",d:"For database-driven applications.",b:"Published in Spectrum Journal of Engineering Sciences, 2025",sk:["SQL","Cybersecurity"],i:"M10 12H70M10 26H55M10 40H65"}
+];
+var G=[["VisualJaundice",2025,2026.9,1],["Mobile Note App",2025,2026,0],["Floral Website, C++ programs",2022,2024,0],["Coursera: Data Structures",2023,2024,0],["Virtual Space Week",2021,2023,0],["Research Volunteer, AKU Hospital",2024.4,2024.6,1],["Data Science Intern, AKU",2025.4,2025.6,1]];
+var S=["Python","Java","C++","R","SQL","HTML","CSS","JavaScript","Flutter","Web","Health Data","Cybersecurity","Excel"];
+var pages=[["home","Home"],["projects","Projects"],["experience","Experience"],["research","Research"],["skills","Skills"],["contact","Contact"]];
+var all=P.concat(E,R),active=null,cat="All";
+function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+function tags(a){return a.map(function(s){return "<span>"+s+"</span>"}).join("")}
+function attr(o){return 'data-sk="'+o.sk.join("|")+'"'}
+// nav
+var nv=document.getElementById("nav");
+nv.innerHTML='<span class="logo">MF</span>'+pages.map(function(p){return '<a href="#'+p[0]+'" data-p="'+p[0]+'">'+p[1]+'</a>'}).join("")+'<span class="sp"></span><button class="icon" id="theme" aria-label="Switch light and dark theme">Theme</button>';
+// projects
+document.getElementById("featcover").innerHTML=C.jaundice;
+var g=document.getElementById("projgrid");
+P.forEach(function(p,i){g.appendChild(el('<article class="card" '+attr(p)+' data-cat="'+p.cat+'"><div class="cover" aria-hidden="true">'+C[p.c]+'</div><div class="cb"><h3>'+p.t+'</h3><p class="meta">'+p.m+'</p><p style="margin:0">'+p.d+'</p><div class="more" id="m'+i+'">'+p.x+'</div><button class="tog" aria-expanded="false" aria-controls="m'+i+'">Read more</button><div class="tags">'+tags(p.sk)+'</div></div></article>'))});
+g.addEventListener("click",function(e){var b=e.target.closest(".tog");if(!b)return;var o=b.closest(".card").classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Show less":"Read more"});
+var f=document.getElementById("filters");
+["All","Health","Web","Mobile","C++"].forEach(function(s){var b=el('<button class="chip" aria-pressed="'+(s==="All")+'">'+s+'</button>');b.onclick=function(){cat=s;[].forEach.call(f.children,function(c){c.setAttribute("aria-pressed",c.textContent===cat)});[].forEach.call(g.children,function(c){c.classList.toggle("hide",cat!=="All"&&c.dataset.cat!==cat)})};f.appendChild(b)});
+// experience
+var ax='<div class="axis">'+[2021,2022,2023,2024,2025,2026].map(function(y){return "<span>"+y+"</span>"}).join("")+'</div>';
+document.getElementById("gantt").innerHTML=ax+G.map(function(r,i){var l=(r[1]-2021)/6*100,w=Math.max((r[2]-r[1])/6*100,1.6);return '<div class="gr"><small>'+r[0]+'</small><div class="trk"><div class="bar'+(r[3]?" a":"")+'" style="left:'+l+'%;width:'+w+'%;animation-delay:'+i*.08+'s"></div></div></div>'}).join("")+'<small style="color:var(--muted)">Amber bars are health-data work.</small>';
+document.getElementById("tl").innerHTML=E.map(function(e){return '<article class="card"><div class="cb"><h3>'+e.t+'</h3><p class="meta">'+e.m+'</p><ul>'+e.l.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul><div class="tags">'+tags(e.sk)+'</div></div></article>'}).join("");
+// research
+document.getElementById("papers").innerHTML=R.map(function(r){return '<article class="card"><div class="cover" aria-hidden="true"><svg viewBox="0 0 80 50" style="max-height:90px"><path d="'+r.i+'" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="15" r="3" fill="var(--amber)"/></svg></div><div class="cb"><h3 style="font-size:18px">'+r.t+'</h3><p style="margin:6px 0 0">'+r.d+'</p><span class="badge">'+r.b+'</span></div></article>'}).join("");
+// skills
+var sc=document.getElementById("skillchips"),mx=0,cnt={};
+S.forEach(function(s){cnt[s]=all.filter(function(o){return o.sk.indexOf(s)>-1}).length;mx=Math.max(mx,cnt[s])});
+S.forEach(function(s){var b=el('<button class="chip sk" aria-pressed="false">'+s+'</button>');b.onclick=function(){active=active===s?null:s;skills()};sc.appendChild(b)});
+function skills(){
+ [].forEach.call(sc.children,function(b){b.setAttribute("aria-pressed",b.textContent===active)});
+ var m=document.getElementById("skmatch");
+ m.innerHTML=active?all.filter(function(o){return o.sk.indexOf(active)>-1}).map(function(o){return '<article class="card"><div class="cb"><h3 style="font-size:17px">'+o.t+'</h3><p class="meta">'+(o.m||o.b)+'</p></div></article>'}).join("")||'<p class="res">No listed item uses this skill yet.</p>':"";
+}
+document.getElementById("usage").innerHTML=S.slice().sort(function(a,b){return cnt[b]-cnt[a]}).map(function(s,i){return '<div class="ur"><span>'+s+'</span><div class="ub"><i style="width:'+Math.max(cnt[s]/mx*100,6)+'%;animation-delay:'+i*.05+'s"></i></div><b>'+cnt[s]+'</b></div>'}).join("");
+// router
+function route(){
+ var h=location.hash.slice(1),i=pages.findIndex(function(p){return p[0]===h});if(i<0)i=0;
+ pages.forEach(function(p,j){document.getElementById("p-"+p[0]).classList.toggle("on",j===i)});
+ [].forEach.call(nv.querySelectorAll("a"),function(a){a.dataset.p===pages[i][0]?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+ var pr=pages[i-1],nx=pages[i+1];
+ document.getElementById("next").innerHTML=(pr?'<a href="#'+pr[0]+'">Back: '+pr[1]+'</a>':"<span></span>")+(nx?'<a href="#'+nx[0]+'">Next: '+nx[1]+'</a>':"");
+ window.scrollTo(0,0);
+ var hd=document.querySelector("#p-"+pages[i][0]+" h1,#p-"+pages[i][0]+" h2");if(hd)hd.focus({preventScroll:true});
+ document.title=pages[i][1]+" – Mennam Fatima";
+}
+window.addEventListener("hashchange",route);route();
+// typing + counters
+var roles=["Computer Science student","Health data explorer","Web and app builder","Researcher and writer"],ri=0,ci=0,del=false,t=document.getElementById("typed");
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function tick(){var w=roles[ri];if(still){t.textContent=w;return}
+ ci+=del?-1:1;t.textContent=w.slice(0,ci);
+ var s=del?35:70;if(!del&&ci===w.length){del=true;s=1400}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;s=300}
+ setTimeout(tick,s)}
+tick();
+document.querySelectorAll("[data-n]").forEach(function(b){var n=+b.dataset.n,i=0;if(still){b.textContent=n;return}
+ var iv=setInterval(function(){i++;b.textContent=i;if(i>=n)clearInterval(iv)},260)});
+document.getElementById("theme").onclick=function(){var r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark"};
+document.getElementById("copy").onclick=function(){var m=document.getElementById("msg"),e="mennamghanchi@gmail.com";
+ try{navigator.clipboard.writeText(e).then(function(){m.textContent="Email address copied."},function(){m.textContent="Email: "+e})}catch(x){m.textContent="Email: "+e}};
+</script>
+</body>
+</html>
