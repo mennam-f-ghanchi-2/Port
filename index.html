@@ -12,6 +12,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a19;--surface:#122624;--ink:#e6f1ef;--muted:#9bb5b1;--line:#24403d;--teal:#5fd0c4;--amber:#f2b73a;--amberink:#f2b73a;--chip:#1a3532;--soft:#17332f}}
 :root[data-theme="dark"]{--bg:#0c1a19;--surface:#122624;--ink:#e6f1ef;--muted:#9bb5b1;--line:#24403d;--teal:#5fd0c4;--amber:#f2b73a;--amberink:#f2b73a;--chip:#1a3532;--soft:#17332f}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
 a{color:var(--teal)}
@@ -25,8 +26,8 @@ nav .logo{font:800 18px "Bricolage Grotesque",sans-serif;margin-right:6px}
 nav .sp{flex:1}
 .icon{background:var(--chip);border:0;border-radius:99px;padding:6px 12px;color:var(--ink)}
 main{max-width:960px;margin:0 auto;padding:0 20px 50px}
-.page{display:none;padding-top:34px}
-.page.on{display:block}
+.section-block{padding-top:56px;scroll-margin-top:64px}
+.section-block.first{padding-top:34px}
 h1{font-size:clamp(40px,10vw,84px);font-weight:800;letter-spacing:-.03em}
 h1 span{color:var(--teal);display:block}
 h2{font-size:clamp(28px,5vw,40px);margin-bottom:6px}
@@ -49,7 +50,6 @@ h2{font-size:clamp(28px,5vw,40px);margin-bottom:6px}
 .stats small{color:var(--muted)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:opacity .25s}
-.card.off{opacity:.25}
 .card.hide{display:none}
 .cb{padding:16px 18px 18px}
 .card h3{font-size:20px;margin-bottom:4px}
@@ -88,16 +88,15 @@ h2{font-size:clamp(28px,5vw,40px);margin-bottom:6px}
 .contact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .ok{color:var(--teal);font-weight:600;min-height:1.4em}
-.next{display:flex;justify-content:space-between;margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
-footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 20px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 0 20px;border-top:1px solid var(--line);margin-top:48px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dash{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<nav aria-label="Pages" id="nav"></nav>
+<nav aria-label="Sections" id="nav"></nav>
 <main>
 
-<section class="page" id="p-home" aria-labelledby="h-home">
+<section class="section-block first" id="home" aria-labelledby="h-home">
 <div class="hero">
 <div>
 <h1 id="h-home" tabindex="-1">Mennam <span>Fatima</span></h1>
@@ -129,21 +128,21 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 20px}
 </article>
 </section>
 
-<section class="page" id="p-projects" aria-labelledby="h-projects">
+<section class="section-block" id="projects" aria-labelledby="h-projects">
 <h2 id="h-projects" tabindex="-1">Projects</h2>
 <p class="sub">Five projects across health, web, mobile and C++.</p>
 <div class="chips" id="filters" role="group" aria-label="Filter projects"></div>
 <div class="grid" id="projgrid"></div>
 </section>
 
-<section class="page" id="p-experience" aria-labelledby="h-experience">
+<section class="section-block" id="experience" aria-labelledby="h-experience">
 <h2 id="h-experience" tabindex="-1">Experience</h2>
 <p class="sub">Work, volunteering and projects on one timeline, then the details.</p>
 <div class="gantt" id="gantt" role="img" aria-label="Timeline from 2021 to 2026 of roles, courses and projects"></div>
 <div class="tl" id="tl"></div>
 </section>
 
-<section class="page" id="p-research" aria-labelledby="h-research">
+<section class="section-block" id="research" aria-labelledby="h-research">
 <h2 id="h-research" tabindex="-1">Research</h2>
 <p class="sub">Two published papers, both in 2025.</p>
 <div class="grid" id="papers"></div>
@@ -151,7 +150,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 20px}
 <p class="res">Data Structures (online, non-credit), University of California San Diego on Coursera, 2023.<br>R/RStudio Workshop on health data, 2025.</p>
 </section>
 
-<section class="page" id="p-skills" aria-labelledby="h-skills">
+<section class="section-block" id="skills" aria-labelledby="h-skills">
 <h2 id="h-skills" tabindex="-1">Skills</h2>
 <p class="sub">Tap a skill to see where I used it. The bars count how many projects, roles and papers use each skill.</p>
 <div class="chips" id="skillchips"></div>
@@ -160,7 +159,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 20px}
 <p class="res">Tools: Git/GitHub, R Markdown, Microsoft Excel. Interests: health data analytics, data science, cybersecurity. Languages spoken: English, with basic Spanish and Chinese.</p>
 </section>
 
-<section class="page" id="p-contact" aria-labelledby="h-contact">
+<section class="section-block" id="contact" aria-labelledby="h-contact">
 <h2 id="h-contact" tabindex="-1">Contact</h2>
 <p class="sub">Open to internships in data analysis, reporting and web development.</p>
 <div class="contact">
@@ -173,7 +172,6 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 20px}
 </div>
 </section>
 
-<div class="next" id="next"></div>
 </main>
 <footer>Mennam Fatima · Ziauddin University</footer>
 
@@ -202,14 +200,16 @@ var R=[
 ];
 var G=[["VisualJaundice",2025,2026.9,1],["Mobile Note App",2025,2026,0],["Floral Website, C++ programs",2022,2024,0],["Coursera: Data Structures",2023,2024,0],["Virtual Space Week",2021,2023,0],["Research Volunteer, AKU Hospital",2024.4,2024.6,1],["Data Science Intern, AKU",2025.4,2025.6,1]];
 var S=["Python","Java","C++","R","SQL","HTML","CSS","JavaScript","Flutter","Web","Health Data","Cybersecurity","Excel"];
-var pages=[["home","Home"],["projects","Projects"],["experience","Experience"],["research","Research"],["skills","Skills"],["contact","Contact"]];
+var sections=[["home","Home"],["projects","Projects"],["experience","Experience"],["research","Research"],["skills","Skills"],["contact","Contact"]];
 var all=P.concat(E,R),active=null,cat="All";
 function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
 function tags(a){return a.map(function(s){return "<span>"+s+"</span>"}).join("")}
 function attr(o){return 'data-sk="'+o.sk.join("|")+'"'}
+
 // nav
 var nv=document.getElementById("nav");
-nv.innerHTML='<span class="logo">MF</span>'+pages.map(function(p){return '<a href="#'+p[0]+'" data-p="'+p[0]+'">'+p[1]+'</a>'}).join("")+'<span class="sp"></span><button class="icon" id="theme" aria-label="Switch light and dark theme">Theme</button>';
+nv.innerHTML='<span class="logo">MF</span>'+sections.map(function(p){return '<a href="#'+p[0]+'" data-p="'+p[0]+'">'+p[1]+'</a>'}).join("")+'<span class="sp"></span><button class="icon" id="theme" aria-label="Switch light and dark theme">Theme</button>';
+
 // projects
 document.getElementById("featcover").innerHTML=C.jaundice;
 var g=document.getElementById("projgrid");
@@ -217,12 +217,15 @@ P.forEach(function(p,i){g.appendChild(el('<article class="card" '+attr(p)+' data
 g.addEventListener("click",function(e){var b=e.target.closest(".tog");if(!b)return;var o=b.closest(".card").classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Show less":"Read more"});
 var f=document.getElementById("filters");
 ["All","Health","Web","Mobile","C++"].forEach(function(s){var b=el('<button class="chip" aria-pressed="'+(s==="All")+'">'+s+'</button>');b.onclick=function(){cat=s;[].forEach.call(f.children,function(c){c.setAttribute("aria-pressed",c.textContent===cat)});[].forEach.call(g.children,function(c){c.classList.toggle("hide",cat!=="All"&&c.dataset.cat!==cat)})};f.appendChild(b)});
+
 // experience
 var ax='<div class="axis">'+[2021,2022,2023,2024,2025,2026].map(function(y){return "<span>"+y+"</span>"}).join("")+'</div>';
 document.getElementById("gantt").innerHTML=ax+G.map(function(r,i){var l=(r[1]-2021)/6*100,w=Math.max((r[2]-r[1])/6*100,1.6);return '<div class="gr"><small>'+r[0]+'</small><div class="trk"><div class="bar'+(r[3]?" a":"")+'" style="left:'+l+'%;width:'+w+'%;animation-delay:'+i*.08+'s"></div></div></div>'}).join("")+'<small style="color:var(--muted)">Amber bars are health-data work.</small>';
 document.getElementById("tl").innerHTML=E.map(function(e){return '<article class="card"><div class="cb"><h3>'+e.t+'</h3><p class="meta">'+e.m+'</p><ul>'+e.l.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul><div class="tags">'+tags(e.sk)+'</div></div></article>'}).join("");
+
 // research
 document.getElementById("papers").innerHTML=R.map(function(r){return '<article class="card"><div class="cover" aria-hidden="true"><svg viewBox="0 0 80 50" style="max-height:90px"><path d="'+r.i+'" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="15" r="3" fill="var(--amber)"/></svg></div><div class="cb"><h3 style="font-size:18px">'+r.t+'</h3><p style="margin:6px 0 0">'+r.d+'</p><span class="badge">'+r.b+'</span></div></article>'}).join("");
+
 // skills
 var sc=document.getElementById("skillchips"),mx=0,cnt={};
 S.forEach(function(s){cnt[s]=all.filter(function(o){return o.sk.indexOf(s)>-1}).length;mx=Math.max(mx,cnt[s])});
@@ -233,18 +236,23 @@ function skills(){
  m.innerHTML=active?all.filter(function(o){return o.sk.indexOf(active)>-1}).map(function(o){return '<article class="card"><div class="cb"><h3 style="font-size:17px">'+o.t+'</h3><p class="meta">'+(o.m||o.b)+'</p></div></article>'}).join("")||'<p class="res">No listed item uses this skill yet.</p>':"";
 }
 document.getElementById("usage").innerHTML=S.slice().sort(function(a,b){return cnt[b]-cnt[a]}).map(function(s,i){return '<div class="ur"><span>'+s+'</span><div class="ub"><i style="width:'+Math.max(cnt[s]/mx*100,6)+'%;animation-delay:'+i*.05+'s"></i></div><b>'+cnt[s]+'</b></div>'}).join("");
-// router
-function route(){
- var h=location.hash.slice(1),i=pages.findIndex(function(p){return p[0]===h});if(i<0)i=0;
- pages.forEach(function(p,j){document.getElementById("p-"+p[0]).classList.toggle("on",j===i)});
- [].forEach.call(nv.querySelectorAll("a"),function(a){a.dataset.p===pages[i][0]?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
- var pr=pages[i-1],nx=pages[i+1];
- document.getElementById("next").innerHTML=(pr?'<a href="#'+pr[0]+'">Back: '+pr[1]+'</a>':"<span></span>")+(nx?'<a href="#'+nx[0]+'">Next: '+nx[1]+'</a>':"");
- window.scrollTo(0,0);
- var hd=document.querySelector("#p-"+pages[i][0]+" h1,#p-"+pages[i][0]+" h2");if(hd)hd.focus({preventScroll:true});
- document.title=pages[i][1]+" – Mennam Fatima";
+
+// active nav highlight on scroll
+var navLinks=[].slice.call(nv.querySelectorAll("a[data-p]"));
+function setActiveNav(){
+ var cur="home";
+ sections.forEach(function(s){
+  var elSec=document.getElementById(s[0]);
+  if(elSec&&elSec.getBoundingClientRect().top<=130)cur=s[0];
+ });
+ navLinks.forEach(function(a){
+  if(a.dataset.p===cur)a.setAttribute("aria-current","page");
+  else a.removeAttribute("aria-current");
+ });
 }
-window.addEventListener("hashchange",route);route();
+window.addEventListener("scroll",setActiveNav,{passive:true});
+setActiveNav();
+
 // typing + counters
 var roles=["Computer Science student","Health data explorer","Web and app builder","Researcher and writer"],ri=0,ci=0,del=false,t=document.getElementById("typed");
 var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
